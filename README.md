@@ -1,6 +1,6 @@
 # rpze-ize-testing skill
 
-一个 [Kiro](https://kiro.dev) skill, 教会 LLM 使用 [rpze](https://github.com/ObeliskGate/rpze) 包编写 PvZ I, Zombie Endless (IZE) 自动化测试脚本.
+一个 LLM skill, 教会 LLM 使用 [rpze](https://github.com/ObeliskGate/rpze) 包编写 PvZ I, Zombie Endless (IZE) 自动化测试脚本.
 
 ## 什么是 rpze
 
@@ -8,15 +8,14 @@ rpze 是一个 Python 框架, 通过 DLL 注入控制 PvZ 进程, 提供帧级�
 
 ## 使用方式
 
-### 作为 Kiro skill
+将本目录放入你使用的 AI 编程工具的 skill/规则 目录中. 例如:
 
-将本目录放入项目的 `.kiro/skills/rpze-ize-testing/` 或全局 `~/.kiro/skills/rpze-ize-testing/`, 然后在 agent 配置中引用:
+- **Kiro**: `.kiro/skills/rpze-ize-testing/`
+- **Cursor**: `.cursor/rules/rpze-ize-testing/`
+- **Claude Code**: 在 `CLAUDE.md` 中引用 `SKILL.md`
+- 或任何支持自定义指令/规则的 LLM 工具
 
-```json
-{
-  "resources": ["skill://.kiro/skills/rpze-ize-testing/SKILL.md"]
-}
-```
+核心入口是 `SKILL.md`, LLM 首先加载此文件, 然后按需查阅 `references/` 下的详细文档.
 
 ### 文件结构
 

@@ -208,6 +208,27 @@ def on_end(succeeded):
 | 舞王 / 女仆秘籍 | [references/dancing.md](references/dancing.md) | 涉及 MJ、伴舞、女仆控制 |
 | 高级技巧 | [references/advanced.md](references/advanced.md) | 自定义判定、栈位、调试、多进程 |
 
+## 查阅 rpze 源码
+
+本 skill 的文档只记录核心模式、惯用法和陷阱。当需要查具体的函数签名、参数列表、属性名、返回类型时, **直接读 rpze 源码** — 这样能确保与当前安装版本一致。
+
+关键源码路径:
+
+| 需要查什么 | 去读哪里 |
+|------------|----------|
+| Plant/Zombie 属性和方法 | `rpze/structs/plant.py`, `rpze/structs/zombie.py` |
+| GameBoard 方法 | `rpze/structs/game_board.py` |
+| ObjList 基类操作 | `rpze/structs/obj_base.py` |
+| IzTest 类 (init_by_str/init_by_kwargs/start_test) | `rpze/iztest/iztest.py` |
+| 条件函数 (until_plant_last_shoot 等) | `rpze/iztest/cond_funcs.py` |
+| 操作函数 (place/repeat 等) | `rpze/iztest/operations.py` |
+| until/delay/AwaitableCondFunc | `rpze/flow/utils.py` |
+| FlowFactory | `rpze/flow/flow.py` |
+| 舞王/女仆秘籍 | `rpze/iztest/dancing.py` |
+| InjectedGame/Controller | `rpze/basic/inject.py` |
+
+这些路径相对于 rpze 包安装目录 (`rpze/` 即 `site-packages/rpze/`).
+
 ## 完整示例: 多条件 + 补刀循环
 
 ```python
